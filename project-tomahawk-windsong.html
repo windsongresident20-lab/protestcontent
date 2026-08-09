@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Tomahawk — What Windsong Ranch Needs to Know</title>
+<meta name="description" content="A fact-checked neighbor's guide to the proposed data center at FM 1385 &amp; Parvin Road, Prosper TX. What's confirmed, what isn't, and how to be heard before the vote.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#131C24;
+  --ink-soft:#3A4A55;
+  --muted:#6B7A82;
+  --paper:#E7EAE1;
+  --panel:#F7F8F3;
+  --line:#C6CDC2;
+  --blue:#2A5C7A;
+  --blue-deep:#15384D;
+  --flag:#D8306E;
+  --amber:#B27A15;
+  --green:#4A7346;
+  --shadow:0 1px 0 rgba(19,28,36,.06), 0 12px 28px -20px rgba(19,28,36,.5);
+  --r:3px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Source Serif 4",Georgia,"Times New Roman",serif;
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    linear-gradient(rgba(42,92,122,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(42,92,122,.055) 1px, transparent 1px);
+  background-size:34px 34px;
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}
+h1,h2,h3,.cond{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;letter-spacing:.01em;line-height:1.05;text-transform:uppercase}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+a{color:var(--blue-deep);text-decoration-thickness:1px;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--flag);outline-offset:3px;border-radius:2px}
+
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+section{padding:58px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:none}
+
+/* ---------- eyebrow / section head ---------- */
+.eyebrow{
+  font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:10px;margin:0 0 14px
+}
+.eyebrow::after{content:"";height:1px;flex:1;background:var(--line)}
+h2{font-size:clamp(30px,5vw,44px);margin:0 0 10px}
+.lede{font-size:18px;color:var(--ink-soft);max-width:62ch;margin:0 0 26px}
+
+/* ---------- masthead ---------- */
+.masthead{border-bottom:1px solid var(--line);background:rgba(231,234,225,.9);backdrop-filter:blur(6px);position:sticky;top:0;z-index:40}
+.masthead .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:56px}
+.mark{display:flex;align-items:center;gap:9px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.mark b{font-weight:500}
+.mark .dot{width:9px;height:9px;background:var(--flag);border-radius:50%;flex:none}
+.masthead a.jump{font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:15px;background:var(--ink);color:var(--panel);padding:8px 14px;border-radius:var(--r);text-decoration:none;white-space:nowrap}
+.masthead a.jump:hover{background:var(--flag)}
+
+/* ---------- hero ---------- */
+.hero{padding:46px 0 10px}
+.hero h1{font-size:clamp(38px,7.6vw,74px);margin:0 0 16px;max-width:16ch}
+.hero h1 .hl{color:var(--flag)}
+.hero p{font-size:19px;max-width:58ch;color:var(--ink-soft);margin:0 0 22px}
+.stamp{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--blue);color:var(--blue-deep);
+  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;margin-bottom:20px}
+.stamp .pulse{width:7px;height:7px;border-radius:50%;background:var(--flag);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+
+/* ---------- map ---------- */
+.mapgrid{display:grid;grid-template-columns:1.55fr 1fr;gap:20px;align-items:start;margin-top:8px}
+@media(max-width:820px){.mapgrid{grid-template-columns:1fr}}
+.mapcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--shadow)}
+.mapcard svg{display:block;width:100%;height:auto}
+.pin{cursor:pointer}
+.pin circle.hit{fill:var(--flag);stroke:var(--panel);stroke-width:2.5;transition:r .18s ease}
+.pin:hover circle.hit,.pin.on circle.hit{r:13}
+.pin text{font-family:"IBM Plex Mono",monospace;font-size:11px;fill:#fff;font-weight:500}
+.pin .halo{fill:none;stroke:var(--flag);stroke-width:1.5;opacity:0}
+.pin.on .halo{opacity:.55}
+.parcel{fill:rgba(216,48,110,.10);stroke:var(--flag);stroke-width:2}
+.parcel.dim{fill:rgba(42,92,122,.09);stroke:var(--blue);stroke-width:1.4;stroke-dasharray:5 4}
+.road{stroke:var(--ink);stroke-width:9;stroke-linecap:square;opacity:.85}
+.road-c{stroke:var(--panel);stroke-width:1.4;stroke-dasharray:9 9}
+.lbl{font-family:"IBM Plex Mono",monospace;font-size:11px;fill:var(--ink-soft);letter-spacing:.06em}
+.lbl.big{font-family:"Barlow Condensed",sans-serif;font-size:17px;font-weight:700;fill:var(--ink);letter-spacing:.02em}
+.gridline{stroke:rgba(42,92,122,.16);stroke-width:1}
+
+.mapinfo{background:var(--ink);color:#DFE5E3;border-radius:var(--r);padding:20px;min-height:100%}
+.mapinfo h3{font-size:23px;margin:0 0 8px;color:#fff}
+.mapinfo p{margin:0 0 12px;font-size:15.5px;line-height:1.55;color:#C3CDCB}
+.mapinfo .key{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--flag);display:block;margin-bottom:10px}
+.mapinfo .hint{font-size:13px;color:#8A9A9C;border-top:1px solid rgba(255,255,255,.14);padding-top:12px;margin:0}
+
+/* ---------- quick facts ---------- */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:820px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.tile{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:var(--r);padding:16px}
+.tile.flag{border-left-color:var(--flag)}
+.tile .n{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:38px;line-height:1;display:block;margin-bottom:6px}
+.tile .t{font-size:14.5px;color:var(--ink-soft);line-height:1.45}
+
+/* ---------- filters + fact cards ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;font-weight:600;letter-spacing:.05em;font-size:15px;
+  background:transparent;border:1px solid var(--line);color:var(--ink-soft);padding:7px 14px;border-radius:999px;cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--panel)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:720px){.cards{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;position:relative}
+.card.hide{display:none}
+.card h3{font-size:21px;margin:0 0 10px;padding-right:96px}
+.card p{margin:0;font-size:15.5px;color:var(--ink-soft)}
+.card .src{display:block;margin-top:10px;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);letter-spacing:.04em}
+.verdict{position:absolute;top:16px;right:16px;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;padding:4px 8px;border-radius:999px;border:1px solid}
+.v-confirmed{color:var(--green);border-color:var(--green);background:rgba(74,115,70,.08)}
+.v-contested{color:var(--amber);border-color:var(--amber);background:rgba(178,122,21,.08)}
+.v-unsupported{color:var(--flag);border-color:var(--flag);background:rgba(216,48,110,.07)}
+.v-missing{color:var(--blue);border-color:var(--blue);background:rgba(42,92,122,.08)}
+
+/* ---------- asks ---------- */
+.asks{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--line);background:var(--panel);border-radius:var(--r);overflow:hidden}
+@media(max-width:720px){.asks{grid-template-columns:1fr}}
+.ask{padding:22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ask:nth-child(2n){border-right:none}
+.ask h3{font-size:22px;margin:0 0 8px;color:var(--blue-deep)}
+.ask p{margin:0;font-size:15.5px;color:var(--ink-soft)}
+.ask .num{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--flag);letter-spacing:.14em;display:block;margin-bottom:8px}
+
+/* ---------- builder ---------- */
+.builder{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+@media(max-width:880px){.builder{grid-template-columns:1fr}}
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.field{margin-bottom:18px}
+label.lab{display:block;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;font-weight:600;letter-spacing:.06em;font-size:15px;margin-bottom:7px}
+input[type=text],textarea,select{
+  width:100%;font-family:"Source Serif 4",serif;font-size:15.5px;color:var(--ink);
+  background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
+textarea{min-height:88px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(42,92,122,.14)}
+.opt{display:flex;gap:11px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:var(--r);margin-bottom:8px;cursor:pointer;background:#fff;transition:.15s}
+.opt:hover{border-color:var(--blue)}
+.opt input{margin-top:3px;accent-color:var(--flag);width:17px;height:17px;flex:none}
+.opt span{font-size:15px;line-height:1.45}
+.opt b{display:block;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:16px;font-weight:700}
+.starters{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.starter{font-family:"IBM Plex Mono",monospace;font-size:11.5px;background:rgba(42,92,122,.09);border:1px dashed var(--blue);color:var(--blue-deep);
+  padding:5px 9px;border-radius:999px;cursor:pointer}
+.starter:hover{background:rgba(42,92,122,.18)}
+.preview{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;font-size:15px;white-space:pre-wrap;min-height:230px;line-height:1.62}
+.preview .meta{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--muted);letter-spacing:.03em;display:block;border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:4px;white-space:normal}
+.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.btn{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;font-weight:700;letter-spacing:.05em;font-size:16px;
+  border:1px solid var(--ink);background:var(--ink);color:var(--panel);padding:10px 17px;border-radius:var(--r);cursor:pointer;transition:.15s;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--flag);border-color:var(--flag)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--panel)}
+.nudge{font-size:14px;color:var(--flag);margin:12px 0 0;display:flex;gap:8px;align-items:flex-start}
+.nudge svg{flex:none;margin-top:3px}
+
+/* ---------- contacts ---------- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.roster{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.roster header{padding:16px 18px;background:var(--ink);color:#fff}
+.roster header h3{margin:0;font-size:20px;color:#fff}
+.roster header p{margin:5px 0 0;font-size:13.5px;color:#A9B7B8;line-height:1.45}
+.roster ul{list-style:none;margin:0;padding:0}
+.roster li{display:flex;justify-content:space-between;gap:12px;padding:11px 18px;border-bottom:1px solid var(--line);font-size:15.5px}
+.roster li:last-child{border-bottom:none}
+.roster li .role{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);text-align:right;letter-spacing:.05em;white-space:nowrap;padding-top:4px}
+.roster .foot{padding:14px 18px;background:rgba(42,92,122,.06);font-size:14px;color:var(--ink-soft)}
+.copyline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.copyline code{font-family:"IBM Plex Mono",monospace;font-size:13px;background:#fff;border:1px solid var(--line);padding:5px 8px;border-radius:var(--r)}
+.mini{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;font-weight:600;font-size:13px;letter-spacing:.05em;
+  background:var(--blue);color:#fff;border:none;padding:6px 10px;border-radius:var(--r);cursor:pointer}
+.mini:hover{background:var(--flag)}
+
+/* ---------- plan ---------- */
+.progress{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.bar{flex:1;height:7px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--flag);transition:width .35s ease}
+.pcount{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-soft);white-space:nowrap}
+.days{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(max-width:720px){.days{grid-template-columns:1fr}}
+.day{display:flex;gap:13px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;cursor:pointer;transition:.15s}
+.day:hover{border-color:var(--blue)}
+.day input{margin-top:4px;accent-color:var(--flag);width:18px;height:18px;flex:none}
+.day .d{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--flag);letter-spacing:.1em;display:block;margin-bottom:3px}
+.day h4{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;font-size:18px;margin:0 0 3px;letter-spacing:.02em}
+.day p{margin:0;font-size:14.5px;color:var(--ink-soft);line-height:1.45}
+.day.done{opacity:.55}
+.day.done h4{text-decoration:line-through}
+.day.state{border-left:3px solid var(--blue)}
+
+/* ---------- say/dont ---------- */
+.sd{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+@media(max-width:720px){.sd{grid-template-columns:1fr}}
+.sd>div{padding:22px}
+.sd .yes{background:var(--panel)}
+.sd .no{background:rgba(216,48,110,.06);border-left:1px solid var(--line)}
+.sd h3{font-size:20px;margin:0 0 12px}
+.sd ul{margin:0;padding-left:19px}
+.sd li{margin-bottom:9px;font-size:15.5px;color:var(--ink-soft)}
+.sd .yes h3{color:var(--green)}
+.sd .no h3{color:var(--flag)}
+
+/* ---------- gilroy ---------- */
+.pull{border-left:3px solid var(--flag);padding:4px 0 4px 20px;margin:0 0 20px;font-size:21px;line-height:1.45;max-width:60ch}
+.pull span{color:var(--muted);font-size:14px;font-family:"IBM Plex Mono",monospace;display:block;margin-top:10px;letter-spacing:.05em}
+
+/* ---------- share ---------- */
+.share{background:var(--ink);color:#DFE5E3;border-radius:var(--r);padding:26px}
+.share h2{color:#fff}
+.share .lede{color:#AEBCBD}
+.share .preview{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#E4EBE9;min-height:0}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:34px 0 70px;font-size:14px;color:var(--muted)}
+footer p{max-width:70ch}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;
+  font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.06em;opacity:0;pointer-events:none;transition:.25s;z-index:90}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="wrap">
+    <div class="mark"><span class="dot"></span><b>Windsong Ranch&nbsp;/&nbsp;Neighbor Brief</b></div>
+    <a class="jump" href="#write">Write your email</a>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="stamp"><span class="pulse"></span>Zoning case active · Last updated Aug 9, 2026</div>
+  <h1>A data center is proposed at <span class="hl">our northern boundary.</span></h1>
+  <p>About 39 acres at FM 1385 and Parvin Road — the road that runs along the top of Windsong Ranch. Nothing has been decided. That is exactly why this week matters.</p>
+
+  <div class="mapgrid">
+    <div class="mapcard">
+      <svg viewBox="0 0 800 520" role="img" aria-label="Site map showing the proposed data center east of FM 1385 and south of Parvin Road, next to the Brazos Electric substation, with Windsong Ranch to the southeast.">
+        <g id="gridlines"></g>
+
+        <!-- roads -->
+        <line class="road" x1="150" y1="0" x2="150" y2="520"/>
+        <line class="road-c" x1="150" y1="0" x2="150" y2="520"/>
+        <line class="road" x1="0" y1="196" x2="800" y2="196"/>
+        <line class="road-c" x1="0" y1="196" x2="800" y2="196"/>
+        <line class="road" x1="612" y1="196" x2="612" y2="520" style="stroke-width:7;opacity:.6"/>
+
+        <text class="lbl" x="160" y="34" transform="rotate(0)">FM 1385</text>
+        <text class="lbl" x="18" y="186">PARVIN ROAD</text>
+        <text class="lbl" x="622" y="240">TEEL PKWY</text>
+
+        <!-- parcels -->
+        <rect class="parcel" x="178" y="222" width="196" height="164" rx="2"/>
+        <text class="lbl big" x="190" y="252">PROJECT TOMAHAWK</text>
+        <text class="lbl" x="190" y="272">±39 ACRES · PROPOSED</text>
+
+        <rect class="parcel dim" x="392" y="222" width="112" height="92" rx="2"/>
+        <text class="lbl" x="402" y="248">BRAZOS ELEC.</text>
+        <text class="lbl" x="402" y="264">SUBSTATION</text>
+
+        <rect class="parcel dim" x="392" y="336" width="204" height="152" rx="2" style="stroke-dasharray:none;fill:rgba(42,92,122,.13)"/>
+        <text class="lbl big" x="404" y="368">WINDSONG RANCH</text>
+        <text class="lbl" x="404" y="388">TOWN OF PROSPER</text>
+
+        <!-- distance tick -->
+        <line x1="374" y1="410" x2="392" y2="410" stroke="#6B7A82" stroke-width="1" stroke-dasharray="3 3"/>
+
+        <!-- north arrow + scale -->
+        <g transform="translate(742,40)">
+          <path d="M0,-22 L8,10 L0,3 L-8,10 Z" fill="#131C24"/>
+          <text class="lbl" x="-5" y="28">N</text>
+        </g>
+        <g transform="translate(640,486)">
+          <line x1="0" y1="0" x2="110" y2="0" stroke="#6B7A82" stroke-width="1.5"/>
+          <line x1="0" y1="-4" x2="0" y2="4" stroke="#6B7A82" stroke-width="1.5"/>
+          <line x1="110" y1="-4" x2="110" y2="4" stroke="#6B7A82" stroke-width="1.5"/>
+          <text class="lbl" x="34" y="18">NOT TO SCALE</text>
+        </g>
+
+        <!-- pins -->
+        <g class="pin" data-pin="site" tabindex="0" role="button" aria-label="The site">
+          <circle class="halo" cx="276" cy="304" r="22"/>
+          <circle class="hit" cx="276" cy="304" r="11"/>
+          <text x="276" y="308" text-anchor="middle">1</text>
+        </g>
+        <g class="pin" data-pin="parvin" tabindex="0" role="button" aria-label="Parvin Road">
+          <circle class="halo" cx="470" cy="196" r="22"/>
+          <circle class="hit" cx="470" cy="196" r="11"/>
+          <text x="470" y="200" text-anchor="middle">2</text>
+        </g>
+        <g class="pin" data-pin="fm1385" tabindex="0" role="button" aria-label="FM 1385">
+          <circle class="halo" cx="150" cy="96" r="22"/>
+          <circle class="hit" cx="150" cy="96" r="11"/>
+          <text x="150" y="100" text-anchor="middle">3</text>
+        </g>
+        <g class="pin" data-pin="sub" tabindex="0" role="button" aria-label="Brazos Electric substation">
+          <circle class="halo" cx="448" cy="268" r="22"/>
+          <circle class="hit" cx="448" cy="268" r="11"/>
+          <text x="448" y="272" text-anchor="middle">4</text>
+        </g>
+        <g class="pin" data-pin="notice" tabindex="0" role="button" aria-label="The 200 foot notice ring">
+          <circle class="halo" cx="494" cy="436" r="22"/>
+          <circle class="hit" cx="494" cy="436" r="11"/>
+          <text x="494" y="440" text-anchor="middle">5</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="mapinfo" id="mapinfo" aria-live="polite">
+      <span class="key">Tap a number</span>
+      <h3>Five things on this map</h3>
+      <p>The site sits east of FM 1385 and south of Parvin Road, next to the existing Brazos Electric substation. Windsong Ranch is on the other side of Parvin.</p>
+      <p class="hint">Everything here comes from town records, the developer's own project page, TxDOT and county project pages. Sources are listed at the bottom.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUICK NUMBERS ============ -->
+<section>
+  <p class="eyebrow">The 60-second version</p>
+  <h2>Four numbers to hold on to</h2>
+  <p class="lede">If you read nothing else, read these.</p>
+  <div class="tiles">
+    <div class="tile"><span class="n">39</span><span class="t">Acres proposed, at FM 1385 &amp; Parvin. The developer is White Rose Partners.</span></div>
+    <div class="tile flag"><span class="n">200 ft</span><span class="t">How far mailed notice legally has to travel. Almost no one in Windsong gets a letter.</span></div>
+    <div class="tile flag"><span class="n">0</span><span class="t">Traffic studies published so far. The sound study exists. The traffic study does not.</span></div>
+    <div class="tile"><span class="n">Aug 3</span><span class="t">The state ordered an audit of data centers before new grid hookups. That is new leverage.</span></div>
+  </div>
+</section>
+
+<!-- ============ FACT CHECK ============ -->
+<section>
+  <p class="eyebrow">Sorted by what we can actually prove</p>
+  <h2>What's true, what's contested, what's missing</h2>
+  <p class="lede">Some of what's circulating in group chats is solid. Some of it isn't, and repeating the weak claims is the fastest way to get the strong ones ignored. Filter the list:</p>
+  <div class="filters" role="group" aria-label="Filter facts by verdict">
+    <button class="chip" data-f="all" aria-pressed="true">All 12</button>
+    <button class="chip" data-f="confirmed" aria-pressed="false">Confirmed</button>
+    <button class="chip" data-f="contested" aria-pressed="false">Contested</button>
+    <button class="chip" data-f="unsupported" aria-pressed="false">Not established</button>
+    <button class="chip" data-f="missing" aria-pressed="false">Not yet published</button>
+  </div>
+  <div class="cards" id="cards">
+
+    <article class="card" data-v="confirmed"><span class="verdict v-confirmed">Confirmed</span>
+      <h3>Where it is</h3>
+      <p>Roughly 37–39 acres near the intersection of FM 1385 and Parvin Road — east of FM 1385, south of Parvin, adjoining the Brazos Electric Parvin substation.</p>
+      <span class="src">Town records · developer project page</span></article>
+
+    <article class="card" data-v="confirmed"><span class="verdict v-confirmed">Confirmed</span>
+      <h3>A sound study exists</h3>
+      <p>Kimley-Horn measured background noise over 24 hours on June 29–30, 2026 at 59.7–70.8 dB(A). Worst-case modeling with all generators running came out at 42–55 dB(A), against a self-imposed 65 dB limit at the property line.</p>
+      <span class="src">Developer project page</span></article>
+
+    <article class="card" data-v="missing"><span class="verdict v-missing">Not yet published</span>
+      <h3>The traffic study</h3>
+      <p>No traffic impact analysis has been released. The developer says one will come later, before construction. That's the single strongest gap in the record right now — and the easiest thing to ask for.</p>
+      <span class="src">Developer project page</span></article>
+
+    <article class="card" data-v="contested"><span class="verdict v-contested">Contested</span>
+      <h3>Water use</h3>
+      <p>The developer describes closed-loop cooling: a one-time fill of about 65% of an Olympic pool, then roughly 110,000 gallons a year — about 301 gallons a day — on Prosper's municipal system. Not independently verified. But "it will drain our water" is not established either.</p>
+      <span class="src">Developer project page</span></article>
+
+    <article class="card" data-v="contested"><span class="verdict v-contested">Contested</span>
+      <h3>Power and your bill</h3>
+      <p>No new substation or transmission lines are proposed. The developer says it will pay for upgrades at the adjacent Brazos substation and the full cost of service. Also unverified — which is why the ask is disclosure, not accusation.</p>
+      <span class="src">Developer project page</span></article>
+
+    <article class="card" data-v="unsupported"><span class="verdict v-unsupported">Not established</span>
+      <h3>"It will tank our property values"</h3>
+      <p>No study supporting this has been cited anywhere in the materials. Leading with it hands the other side an easy dismissal.</p>
+      <span class="src">No source found</span></article>
+
+    <article class="card" data-v="unsupported"><span class="verdict v-unsupported">Not established</span>
+      <h3>"Humming for 2–5 miles"</h3>
+      <p>There's no evidence for that radius here. The defensible version: ask for enforceable noise limits based on real acoustic modeling and the actual nearby homes, including nighttime and low-frequency tones.</p>
+      <span class="src">No source found</span></article>
+
+    <article class="card" data-v="confirmed"><span class="verdict v-confirmed">Confirmed</span>
+      <h3>FM 1385 is already being rebuilt</h3>
+      <p>TxDOT is reconstructing about 12 miles from US 380 to FM 455, going from two lanes to six, at roughly $189 million, phased into the 2030s.</p>
+      <span class="src">TxDOT · local reporting</span></article>
+
+    <article class="card" data-v="confirmed"><span class="verdict v-confirmed">Confirmed</span>
+      <h3>So is Parvin Road</h3>
+      <p>Prosper and Celina are widening Parvin from two lanes to four — ultimately six — from FM 1385 to Dallas Parkway, roughly a $31 million project. Construction and operations traffic would land on that corridor.</p>
+      <span class="src">Town of Prosper · Denton County bond</span></article>
+
+    <article class="card" data-v="confirmed"><span class="verdict v-confirmed">Confirmed</span>
+      <h3>The state just changed the rules</h3>
+      <p>On Aug 3, 2026 the governor directed the PUCT and ERCOT to audit data centers in the interconnection queue before approving new grid connections, with disclosure of power, water, tax incentives, ownership and mitigation. ERCOT paused its Batch Zero process; it goes to the PUCT's Aug 20 open meeting.</p>
+      <span class="src">Texas Tribune · PUCT/ERCOT</span></article>
+
+    <article class="card" data-v="confirmed"><span class="verdict v-confirmed">Confirmed</span>
+      <h3>Most of us get no letter</h3>
+      <p>Written notice is only required for owners within 200 feet, plus school districts and HOAs within 1,500 feet. The 20% protest that forces a three-fourths council supermajority also only counts owners within 200 feet. Our leverage is showing up, not paperwork.</p>
+      <span class="src">Prosper zoning ordinance</span></article>
+
+    <article class="card" data-v="missing"><span class="verdict v-missing">Not yet published</span>
+      <h3>The hearing date</h3>
+      <p>Aug 18 has been reported as a possible Planning &amp; Zoning date, but as of Aug 5 the developer's site said hearing dates would be posted once scheduled. Don't repeat it as fact — check the town's agenda page, and check it again.</p>
+      <span class="src">Verify at prospertx.gov</span></article>
+
+  </div>
+</section>
+
+<!-- ============ ASKS ============ -->
+<section>
+  <p class="eyebrow">The whole argument, in four requests</p>
+  <h2>What we're actually asking for</h2>
+  <p class="lede">Not "stop everything." Four specific things, before an irreversible decision.</p>
+  <div class="asks">
+    <div class="ask"><span class="num">REQUEST 01</span><h3>Publish the traffic study</h3><p>Release the traffic impact analysis before final approval, including construction traffic on FM 1385 and Parvin Road — and give a third party time to review it.</p></div>
+    <div class="ask"><span class="num">REQUEST 02</span><h3>Make noise limits enforceable</h3><p>Write the noise protections into the approval, covering nighttime and low-frequency hum, instead of relying on a voluntary commitment.</p></div>
+    <div class="ask"><span class="num">REQUEST 03</span><h3>Disclose the ERCOT status</h3><p>State where this project sits in the interconnection queue and how the Aug 3 state directive applies to it, before zoning is granted.</p></div>
+    <div class="ask"><span class="num">REQUEST 04</span><h3>Give us time to read it</h3><p>Once the missing documents are posted, allow a real window for residents to read and comment before Council takes final action.</p></div>
+  </div>
+</section>
+
+<!-- ============ EMAIL BUILDER ============ -->
+<section id="write">
+  <p class="eyebrow">Ten minutes, one email</p>
+  <h2>Write yours</h2>
+  <p class="lede">This builds a short draft. Then change the wording — five hundred identical emails get filed as one campaign, while five hundred different ones get read.</p>
+  <div class="builder">
+    <div class="pane">
+      <div class="field">
+        <label class="lab" for="nm">Your name</label>
+        <input type="text" id="nm" placeholder="Jane Rodriguez" autocomplete="name">
+      </div>
+      <div class="field">
+        <label class="lab" for="st">Your street or neighborhood section</label>
+        <input type="text" id="st" placeholder="Windsong Ranch — Bright Star Way">
+      </div>
+      <div class="field">
+        <label class="lab">What you want them to do</label>
+        <label class="opt"><input type="checkbox" class="ask-cb" checked data-t="Please complete and publicly release the traffic impact analysis — including construction traffic on FM 1385 and Parvin Road — before final approval."><span><b>Publish the traffic study</b>The one document nobody has seen.</span></label>
+        <label class="opt"><input type="checkbox" class="ask-cb" checked data-t="Please make the noise protections enforceable in the approval itself, including nighttime and low-frequency noise, rather than relying on voluntary commitments."><span><b>Enforceable noise limits</b>In the approval, not in a promise.</span></label>
+        <label class="opt"><input type="checkbox" class="ask-cb" data-t="Please disclose the project's ERCOT interconnection status and explain how the August 3 state directive on data centers applies here before final approval."><span><b>Disclose ERCOT status</b>Ties into the new state audit.</span></label>
+        <label class="opt"><input type="checkbox" class="ask-cb" data-t="Once the outstanding studies are published, please allow residents a reasonable window to review and comment before Council takes final action."><span><b>Time to review</b>Don't vote the week it drops.</span></label>
+      </div>
+      <div class="field">
+        <label class="lab" for="own">One sentence in your own words <span style="text-transform:none;font-family:'Source Serif 4',serif;font-weight:400;color:var(--muted)">— the part that counts</span></label>
+        <textarea id="own" placeholder="Why does this corridor matter to you? School run, morning commute, bedroom windows, the walk to the pool…"></textarea>
+        <div class="starters" aria-label="Starter prompts">
+          <button class="starter" data-s="I drive Parvin Road twice a day for school pickup, and ">school run</button>
+          <button class="starter" data-s="We bought here in Windsong partly for how quiet it is at night, and ">the quiet</button>
+          <button class="starter" data-s="I turn onto FM 1385 every morning and already sit through the backup, so ">the commute</button>
+          <button class="starter" data-s="I'm not against this project, but ">not against it</button>
+        </div>
+        <p class="nudge" id="nudge"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor"/><path d="M8 4v5M8 11v1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Add your own sentence. It's the difference between a form letter and a neighbor.</span></p>
+      </div>
+    </div>
+
+    <div class="pane">
+      <label class="lab">Your draft</label>
+      <div class="preview" id="preview"></div>
+      <div class="btnrow">
+        <button class="btn" id="copyEmail">Copy email</button>
+        <a class="btn ghost" id="openMail" href="#">Open in mail app</a>
+      </div>
+      <p style="font-size:13.5px;color:var(--muted);margin:14px 0 0">Goes to <span class="mono">planning@prospertx.gov</span>, copied to the Town Secretary so it lands in the official record. Send it again to the Mayor and all six Council members once P&amp;Z has met.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTS ============ -->
+<section>
+  <p class="eyebrow">Address everyone, not two people</p>
+  <h2>Who receives this</h2>
+  <p class="lede">The petition named two council members. There are fourteen people who touch this decision. Leaving out the swing votes is how good arguments lose.</p>
+  <div class="two">
+    <div class="roster">
+      <header>
+        <h3>Planning &amp; Zoning Commission</h3>
+        <p>They hear it first and set the conditions. Write to them this week.</p>
+      </header>
+      <ul>
+        <li><span>Damon Jackson</span><span class="role">Chair · Pl. 6</span></li>
+        <li><span>Josh Carson</span><span class="role">Vice-Chair · Pl. 4</span></li>
+        <li><span>Glen Blanscet</span><span class="role">Secretary · Pl. 5</span></li>
+        <li><span>Brett Butler</span><span class="role">Place 1</span></li>
+        <li><span>John Hamilton</span><span class="role">Place 2</span></li>
+        <li><span>Matt Furay</span><span class="role">Place 3</span></li>
+        <li><span>Deborah Daniel</span><span class="role">Place 7</span></li>
+      </ul>
+      <div class="foot">
+        Send written comment through the Planning Department and ask that it be distributed to all seven commissioners and added to the case record.
+        <div class="copyline"><code>planning@prospertx.gov</code><button class="mini" data-copy="planning@prospertx.gov">Copy</button></div>
+        <div class="copyline" style="margin-top:6px"><code>972-346-3502</code> <span style="font-size:13px">Planning Dept · Suzanne Porter, Planning Manager, 972-569-1095</span></div>
+      </div>
+    </div>
+
+    <div class="roster">
+      <header>
+        <h3>Mayor &amp; Town Council</h3>
+        <p>They make the land-use decision. All seven, every time.</p>
+      </header>
+      <ul>
+        <li><span>David F. Bristol</span><span class="role">Mayor</span></li>
+        <li><span>Marcus E. Ray</span><span class="role">Place 1</span></li>
+        <li><span>Craig Andres</span><span class="role">Place 2</span></li>
+        <li><span>Amy Bartley</span><span class="role">Mayor Pro-Tem · Pl. 3</span></li>
+        <li><span>Chris Kern</span><span class="role">Dep. Mayor Pro-Tem · Pl. 4</span></li>
+        <li><span>Doug Charles</span><span class="role">Place 5</span></li>
+        <li><span>Cameron Reeves</span><span class="role">Place 6</span></li>
+      </ul>
+      <div class="foot">
+        The town's directory uses an "Email" button for each member rather than listing addresses, so use the official directory at <a href="https://www.prospertx.gov" target="_blank" rel="noopener">prospertx.gov</a> — and copy the Town Secretary so there's a clean official trail.
+        <div class="copyline"><code>townsecretary@prospertx.gov</code><button class="mini" data-copy="townsecretary@prospertx.gov">Copy</button></div>
+        <div class="copyline" style="margin-top:6px"><code>972-569-1073</code> <span style="font-size:13px">Council office · Michelle Lewis Sirianni, Town Secretary</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pane" style="margin-top:18px">
+    <h3 style="font-size:21px;margin:0 0 8px">One neighbor worth knowing about</h3>
+    <p style="margin:0;color:var(--ink-soft);font-size:15.5px">Council member Doug Charles (Place 5) lives in Windsong Ranch, serves on the community association board, previously sat on Planning &amp; Zoning, and organized the Windsong Prosper ISD annexation petition. He understands both this process and this neighborhood unusually well. Write to him — and to the other six, because one vote is one vote.</p>
+  </div>
+</section>
+
+<!-- ============ PLAN ============ -->
+<section>
+  <p class="eyebrow">Nobody has to do everything</p>
+  <h2>Pick one thing this week</h2>
+  <p class="lede">Check off what you've done. Ten items, and most of them take fifteen minutes.</p>
+  <div class="progress">
+    <div class="bar"><i id="barfill"></i></div>
+    <span class="pcount mono" id="pcount">0 of 10 done</span>
+  </div>
+  <div class="days" id="days">
+    <label class="day"><input type="checkbox"><div><span class="d">SUN · AUG 9</span><h4>Get organized</h4><p>Join the neighbors' call. Split into small teams: traffic, noise, power, communications, and outreach to nearby communities.</p></div></label>
+    <label class="day"><input type="checkbox"><div><span class="d">MON · AUG 10</span><h4>Gather the documents</h4><p>Pull the official case materials and the developer's own filings. Keep one shared list of questions nobody has answered.</p></div></label>
+    <label class="day"><input type="checkbox"><div><span class="d">TUE · AUG 11</span><h4>Call the other neighborhoods</h4><p>Mosaic, ArrowBrooke, Sandbrock Ranch, Hollyhock, Winn Ridge. This corridor doesn't stop at a property line — but remember, only Prosper residents vote in Prosper.</p></div></label>
+    <label class="day"><input type="checkbox"><div><span class="d">WED · AUG 12</span><h4>Send your email</h4><p>Use the builder above. Address all seven commissioners, copy the Town Secretary, and write at least one sentence yourself.</p></div></label>
+    <label class="day"><input type="checkbox"><div><span class="d">THU · AUG 13</span><h4>Write the questions</h4><p>Five to ten short questions an official or the developer can answer with a document, not an opinion.</p></div></label>
+    <label class="day"><input type="checkbox"><div><span class="d">FRI · AUG 14</span><h4>Share facts, not fear</h4><p>Pass along this page and the petition. Leave out the water-contamination and property-value claims — they're the weakest thing we could lead with.</p></div></label>
+    <label class="day"><input type="checkbox"><div><span class="d">SAT · AUG 15</span><h4>Find your speakers</h4><p>Two or three residents comfortable at a microphone. Everyone else researches, drafts comments, or just fills a seat.</p></div></label>
+    <label class="day"><input type="checkbox"><div><span class="d">SUN · AUG 16</span><h4>Check in</h4><p>Short call. What we know, what's still unanswered, who's attending.</p></div></label>
+    <label class="day"><input type="checkbox"><div><span class="d">MON · AUG 17</span><h4>Check the agenda</h4><p>The town posts the full application ahead of the meeting. Confirm the date and time yourself — don't rely on a group chat.</p></div></label>
+    <label class="day"><input type="checkbox"><div><span class="d">IF SCHEDULED</span><h4>Show up</h4><p>If Project Tomahawk lands on the P&amp;Z agenda, be there. Calm, specific, factual. Speakers complete the town's public comment form and give a name and address for the record.</p></div></label>
+  </div>
+  <div class="day state" style="margin-top:10px;cursor:default">
+    <div><span class="d" style="color:var(--blue)">AUG 20 · STATE LEVEL, NOT OURS</span><h4>Watch the PUCT meeting</h4><p>The PUCT open meeting takes up the ERCOT data-center review. It is not a Project Tomahawk decision date — the Prosper zoning process is separate. Please don't describe it as one.</p></div>
+  </div>
+</section>
+
+<!-- ============ SAY / DON'T SAY ============ -->
+<section>
+  <p class="eyebrow">Discipline is leverage</p>
+  <h2>Say this, not that</h2>
+  <p class="lede">Every claim we can't back up costs us one we can.</p>
+  <div class="sd">
+    <div class="yes">
+      <h3>Say</h3>
+      <ul>
+        <li>"The traffic study hasn't been published. Please release it before the vote."</li>
+        <li>"Please write the noise limits into the approval, including nighttime hum."</li>
+        <li>"What is this project's ERCOT queue status under the August 3 directive?"</li>
+        <li>"I support responsible development. I want the facts on the table first."</li>
+      </ul>
+    </div>
+    <div class="no">
+      <h3>Don't say</h3>
+      <ul>
+        <li>"It will contaminate our water." Not established.</li>
+        <li>"Our property values will crash." No study cited.</li>
+        <li>"Everyone within five miles will hear humming." No evidence for that radius.</li>
+        <li>"The vote is August 18." Reported, not confirmed — verify on the agenda.</li>
+        <li>"If we miss the meeting they'll build it in secret." Prosper requires a public zoning process.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GILROY ============ -->
+<section>
+  <p class="eyebrow">A cautionary tale from California</p>
+  <h2>What happened in Gilroy</h2>
+  <blockquote class="pull">Residents there found out about a $2 billion data center after construction had already started. One staff signature approved it, because the land was already zoned for that use. No hearing. No vote.<span>Wall Street Journal, Aug 7, 2026</span></blockquote>
+  <p class="lede" style="margin-bottom:0">That can't happen here the same way — this project needs land-use approval through Planning &amp; Zoning and Town Council, in public. What we have that Gilroy didn't is a chance to ask questions before the key approvals are finished. The catch is that influence shrinks at every stage: once zoning is set, the later site plans and permits carry far less public discretion. The moment to speak is now, not later.</p>
+</section>
+
+<!-- ============ SHARE ============ -->
+<section>
+  <div class="share">
+    <p class="eyebrow" style="color:#8FB6C9">Forward this</p>
+    <h2>Send it to your group chat</h2>
+    <p class="lede">Copy the short version below, paste it into WhatsApp, and add this page.</p>
+    <div class="preview mono" id="wa" style="font-family:'Source Serif 4',serif">Neighbors — a ~39-acre data center is proposed at FM 1385 &amp; Parvin, right along Windsong's northern boundary. Nothing is decided yet.
+
+Two things are true: a sound study exists, and no traffic study has been published. That's a fair thing to ask for before a vote.
+
+The state also just ordered a review of data-center grid hookups (Aug 3), which is a stronger argument than anything in the petition.
+
+Five minutes: send one short email to planning@prospertx.gov asking them to publish the traffic study and make noise limits enforceable. In your own words — form letters get filed as one.
+
+Full fact-check and email builder here 👇</div>
+    <div class="btnrow"><button class="btn" id="copyWA" style="background:#fff;color:var(--ink);border-color:#fff">Copy message</button></div>
+  </div>
+</section>
+
+<footer>
+  <p><b>Made by neighbors, for neighbors.</b> This page is not an official Town of Prosper publication and it isn't legal advice. Everything on it is drawn from public sources: Town of Prosper records and zoning ordinance, the Project Tomahawk / White Rose Partners project page, TxDOT and Denton County project information, PUCT and ERCOT filings following the Aug 3, 2026 state directive, Prosper ISD, and local reporting including Community Impact, KERA, the Post-Signal and the Wall Street Journal.</p>
+  <p style="margin-top:14px">Dates change. Before you plan around a meeting, check the official agenda at <a href="https://www.prospertx.gov" target="_blank" rel="noopener">prospertx.gov</a>. If you find something on this page that's wrong, say so and it gets fixed — accuracy is the whole point.</p>
+</footer>
+
+</div>
+
+<div class="toast" id="toast">Copied</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- background survey grid in the map ---------- */
+  var g = document.getElementById('gridlines');
+  if(g){
+    var s = '';
+    for(var x=0;x<=800;x+=40) s += '<line class="gridline" x1="'+x+'" y1="0" x2="'+x+'" y2="520"/>';
+    for(var y=0;y<=520;y+=40) s += '<line class="gridline" x1="0" y1="'+y+'" x2="800" y2="'+y+'"/>';
+    g.innerHTML = s;
+  }
+
+  /* ---------- toast ---------- */
+  var toast = document.getElementById('toast'), tt;
+  function say(msg){
+    toast.textContent = msg; toast.classList.add('on');
+    clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove('on'); }, 1900);
+  }
+  function copy(text, msg){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ say(msg||'Copied'); }, fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); say(msg||'Copied'); }
+      catch(e){ say('Select and copy manually'); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  /* ---------- map pins ---------- */
+  var INFO = {
+    site: {k:'Pin 1', h:'The proposed site', p:['About 39 acres, east of FM 1385 and south of Parvin Road. The applicant is White Rose Partners. It is a proposal seeking land-use approval — not an approved project under construction.','A data center of this size runs continuously, which is why noise conditions and truck routing matter more than the building itself.']},
+    parvin: {k:'Pin 2', h:'Parvin Road — our northern edge', p:['Windsong Ranch sits on the west side of Teel Parkway, south of Parvin. This road is the boundary.','Prosper and Celina are already widening Parvin from two lanes to four, ultimately six, from FM 1385 to Dallas Parkway — roughly $31 million. Construction and operations traffic would use this corridor.']},
+    fm1385: {k:'Pin 3', h:'FM 1385', p:['TxDOT is reconstructing about 12 miles from US 380 to FM 455, two lanes to six, at roughly $189 million, phased into the 2030s.','The congestion you already sit in is real and documented. What is not documented is what this project adds to it — because the traffic study has not been published.']},
+    sub: {k:'Pin 4', h:'Brazos Electric Parvin substation', p:['The site adjoins an existing substation, which is why the developer says no new substation or transmission lines are needed, and that it will pay for upgrades and the full cost of service.','Unverified so far. The reasonable ask is disclosure of the ERCOT interconnection status under the August 3 state directive.']},
+    notice: {k:'Pin 5', h:'The 200-foot notice ring', p:['Mailed notice is only required for owners within 200 feet, plus school districts and HOAs within 1,500 feet. Most of Windsong will never get a letter.','The 20% protest that forces a three-fourths council supermajority also only counts owners within 200 feet. Our influence is turnout and testimony, not procedure.']}
+  };
+  var info = document.getElementById('mapinfo');
+  var pins = document.querySelectorAll('.pin');
+  function show(key, el){
+    var d = INFO[key]; if(!d) return;
+    pins.forEach(function(p){ p.classList.remove('on'); });
+    if(el) el.classList.add('on');
+    info.innerHTML = '<span class="key">'+d.k+'</span><h3>'+d.h+'</h3>' +
+      d.p.map(function(x){ return '<p>'+x+'</p>'; }).join('') +
+      '<p class="hint">Tap another number to compare. Sources are listed at the bottom of the page.</p>';
+  }
+  pins.forEach(function(p){
+    p.addEventListener('click', function(){ show(p.dataset.pin, p); });
+    p.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); show(p.dataset.pin, p); }
+    });
+  });
+
+  /* ---------- fact filters ---------- */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#cards .card');
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(o){ o.setAttribute('aria-pressed','false'); });
+      c.setAttribute('aria-pressed','true');
+      var f = c.dataset.f;
+      cards.forEach(function(card){
+        card.classList.toggle('hide', !(f === 'all' || card.dataset.v === f));
+      });
+    });
+  });
+
+  /* ---------- email builder ---------- */
+  var nm = document.getElementById('nm'), st = document.getElementById('st'), own = document.getElementById('own');
+  var prev = document.getElementById('preview'), nudge = document.getElementById('nudge');
+  var TO = 'planning@prospertx.gov', CC = 'townsecretary@prospertx.gov';
+  var SUBJ = 'Public Comment: Project Tomahawk - FM 1385 / Parvin Road';
+
+  function body(){
+    var name = (nm.value || '').trim();
+    var street = (st.value || '').trim();
+    var mine = (own.value || '').trim();
+    var asks = [].slice.call(document.querySelectorAll('.ask-cb'))
+      .filter(function(c){ return c.checked; })
+      .map(function(c){ return '- ' + c.dataset.t; });
+
+    var lines = [];
+    lines.push('To the Planning & Zoning Commission,');
+    lines.push('');
+    lines.push('Please distribute this comment to all Planning & Zoning Commissioners and include it with the Project Tomahawk case materials and public record.');
+    lines.push('');
+    lines.push('I live in ' + (street || 'Windsong Ranch') + ', in the Town of Prosper, and I use the FM 1385 and Parvin Road corridor regularly.');
+    if(mine){ lines.push(''); lines.push(mine); }
+    if(asks.length){
+      lines.push('');
+      lines.push('Before final action on this case, I am asking for the following:');
+      lines.push('');
+      lines.push(asks.join('\n'));
+    }
+    lines.push('');
+    lines.push('I am not asking the Town to reject responsible development. I am asking that residents and decision-makers have complete information before a decision that will shape this corridor for decades.');
+    lines.push('');
+    lines.push('Thank you for your time and your service.');
+    lines.push('');
+    lines.push(name || '[Your name]');
+    lines.push(street || '[Your street], Prosper, TX');
+    return lines.join('\n');
+  }
+
+  function render(){
+    var b = body();
+    prev.innerHTML = '';
+    var meta = document.createElement('span');
+    meta.className = 'meta';
+    meta.textContent = 'To: ' + TO + '   Cc: ' + CC + '\nSubject: ' + SUBJ;
+    prev.appendChild(meta);
+    prev.appendChild(document.createTextNode(b));
+    nudge.style.display = own.value.trim() ? 'none' : 'flex';
+    document.getElementById('openMail').setAttribute('href',
+      'mailto:' + TO + '?cc=' + encodeURIComponent(CC) +
+      '&subject=' + encodeURIComponent(SUBJ) +
+      '&body=' + encodeURIComponent(b));
+  }
+  [nm, st, own].forEach(function(el){ el.addEventListener('input', render); });
+  document.querySelectorAll('.ask-cb').forEach(function(c){ c.addEventListener('change', render); });
+  document.querySelectorAll('.starter').forEach(function(b){
+    b.addEventListener('click', function(){
+      if(!own.value.trim()) own.value = b.dataset.s;
+      else own.value = own.value.replace(/\s*$/, ' ') + b.dataset.s;
+      own.focus(); render();
+    });
+  });
+  document.getElementById('copyEmail').addEventListener('click', function(){
+    copy('To: ' + TO + '\nCc: ' + CC + '\nSubject: ' + SUBJ + '\n\n' + body(), 'Email copied');
+  });
+  render();
+
+  /* ---------- copy buttons ---------- */
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click', function(){ copy(b.dataset.copy, 'Address copied'); });
+  });
+  document.getElementById('copyWA').addEventListener('click', function(){
+    copy(document.getElementById('wa').innerText, 'Message copied');
+  });
+
+  /* ---------- progress ---------- */
+  var boxes = document.querySelectorAll('#days input[type=checkbox]');
+  var fill = document.getElementById('barfill'), count = document.getElementById('pcount');
+  boxes.forEach(function(b){
+    b.addEventListener('change', function(){
+      b.closest('.day').classList.toggle('done', b.checked);
+      var n = [].slice.call(boxes).filter(function(x){ return x.checked; }).length;
+      fill.style.width = (n / boxes.length * 100) + '%';
+      count.textContent = n === boxes.length ? 'All ten done — thank you' : n + ' of ' + boxes.length + ' done';
+    });
+  });
+})();
+</script>
+</body>
+</html>
